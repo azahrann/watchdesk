@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watchdesk"
+version = "0.1.0"
+description = "Asynchronous service monitoring and incident management CLI"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "mypy",
+    "ruff",
+]
+
+[project.scripts]
+watchdesk = "main:main"
+
+[tool.setuptools]
+py-modules = [
+    "models",
+    "storage",
+    "services",
+    "incidents",
+    "monitor",
+    "main",
+]
+
+[tool.mypy]
+strict = true
+files = [
+    "models.py",
+    "storage.py",
+    "services.py",
+    "incidents.py",
+    "monitor.py",
+    "main.py",
+]
